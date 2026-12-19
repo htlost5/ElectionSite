@@ -18,7 +18,7 @@ Preview: <https://woven-garden.preview.pagehub.dev/>
 
 ## Free枠と公開
 
-公式Free枠は1 published site、5 pages、1 CMS collection・25 rows、2GB/月 bandwidth、5GB storage、月50 form submissions、15 history versions、Made with PageHub badge。無制限のdraft sitesと無料の`<name>.pagehub.dev` addressがあります。独自ドメインの購入は不要です。公式help referenceでは、公開案内とdashboardへのsign-in手順を明記しています。
+公式Free枠は1 published site、5 pages、1 CMS collection・25 rows、2GB/月 bandwidth、5GB storage、月50 form submissions、15 history versions、`screenshot_site` 10回/日、Made with PageHub badge。無制限のdraft sitesと無料の`<name>.pagehub.dev` addressがあります。独自ドメインの購入は不要です。公式help referenceでは、公開案内とdashboardへのsign-in手順を明記しています。
 
 公開手順は、サイトメニュー下部の**Settings → Domains**を開き、**Subdomain**欄でFree addressを設定して**Publish**を押します。これはliveにする操作なので、本件ではユーザーの明示許可がないため行っていません。`Made with PageHub` badgeはユーザー方針上許容します。
 

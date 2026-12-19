@@ -12,7 +12,7 @@
 | 静的HTMLの取込 | 今回はFreeのHTML Vite projectを作成し、3ページをMCPで展開。`import_site`のGitHub経路はGitHub installation未接続で失敗。 | Free対応のZIP import完了。3ページ・4 mediaを取り込み、17 named sectionsを認識。 |
 | ページ数 | Freeは最大50ページを保持・公開。ホーム＋4ページが編集可能。今回の3ページは編集可能範囲内。 | Freeは5ページ。今回の3ページは枠内。 |
 | 公開・ドメイン | Freeで1 live siteを`xodia.site`で公開可能。月およそ1,000 visits、Freeの小さなbadgeあり（許容）。未公開。 | Freeは1 published site、無料`<name>.pagehub.dev`、5 pages、2GB/月、5GB storage、50 form messages/月、Made with PageHub badge。site名slugを設定済みだが未公開。 |
-| 無料枠・保存 | Freeの2 projects・500MB storage。workspaceには既存1件があり、新規draftが2件目。追加購入やupgradeなし。 | Freeの無制限draft sites、5GB storage、2GB/月、15 history versions。公開枠は1 site。 |
+| 無料枠・保存 | Freeの2 projects・500MB storage。workspaceには既存1件があり、新規draftが2件目。追加購入やupgradeなし。 | Freeの無制限draft sites、5GB storage、2GB/月、15 history versions、10 screenshots/day。公開枠は1 site。 |
 | CMS | Freeで2 collections / 100 items/site。ただし今回のHTML Vite projectはCMS list kitなし。ニュースはGUI編集可能なHTML sectionで管理。 | Freeは1 collection / 25 rows。collection「お知らせ」を実装し、HOMEのLiquid listに接続。0 rowsで空状態。 |
 | GUI編集 | 3ページのHTML Vite siteとして作成。automated checksとPC／mobile previewは検証。認証済みブラウザsessionがなく、Canvas上の実編集は未実施。 | 3ページのdraft import、CMS itemの作成・表示確認・削除、preview/auditsを検証。認証済みeditor UIでの文章／画像／layout変更は未実施。 |
 | GitHub/ZIP/Export | 今回のworkspaceではGitHub App未接続でimportを利用できず。HTMLをMCPで展開し、画像は公開GitHub Raw URLから読み込み。FreeはXodiaから自分のGitHubへpush不可。 | ZIP import完了、FreeでサイトZIP/HTML exportとCSV collection exportに対応。GitHubへの自動同期は未確認。 |
