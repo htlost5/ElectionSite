@@ -2,6 +2,12 @@
 
 ふじさわこども選挙の公開情報を整理し、コードから新しく作った、移植しやすい日本語の静的サイトです。デザインは元サイトのアイボリー／ブラウン系を引き継ぎ、元ロゴの青・赤・黄をアクセントにしています。
 
+## AI・人間の引き継ぎ
+
+- 全てのコード／デザイン変更前に [`AGENTS.md`](AGENTS.md) を読む。
+- 現在のサイト構成、プラットフォーム状態、未確認事項は [`docs/AI_HANDOFF.md`](docs/AI_HANDOFF.md) を起点にする。
+- 詳細ルールは `docs/DESIGN_SYSTEM.md`、`docs/CONTENT_INVENTORY.md`、`docs/PLATFORM_COMPATIBILITY.md`、編集ガイドに分割。
+
 ## ローカル開発
 
 - 依存パッケージなし。Node.js 18以降と npm を使います。
