@@ -18,7 +18,7 @@
 | GitHub/ZIP/Export | 今回のworkspaceではGitHub App未接続でimportを利用できず。HTMLをMCPで展開し、画像は公開GitHub Raw URLから読み込み。FreeはXodiaから自分のGitHubへpush不可。 | ZIP import完了、FreeでサイトZIP/HTML exportとCSV collection exportに対応。GitHubへの自動同期は未確認。 |
 | MCP | `https://app.xodia.ai/mcp`、OAuth 2.1 / PKCE。接続済み。 | `https://pagehub.dev/api/mcp`、Streamable HTTP/OAuth。接続済み。 |
 | ブランド | Freeの`xodia.site`に小さな公式badge。ユーザーは公式ブランド表示を許容。live表示は未確認。 | Freeの`Made with PageHub` badgeをpreviewで確認。ユーザーは公式ブランド表示を許容。 |
-| 画像・フォント・JS | CSS/JSをViteに展開。画像はGitHub Raw URLから読み込み（GitHub正本が公開である間は有効）。外部フォント依存なし。 | ZIP importで画像をmediaにコピー。独立したPageHub assetsを使用。外部フォント依存なし。 |
+| 画像・フォント・JS | CSS/JSをViteに展開。サイト画像とOGP画像はGitHub Raw URLから読み込み（GitHub正本が公開である間は有効）。外部フォント依存なし。 | ZIP importで画像をmediaにコピー。ページのogImageはGitHub上の共通ロゴ画像を参照。独立したPageHub assetsを使用。外部フォント依存なし。 |
 | サービス上の状態 | project `83553610-c364-4667-aa09-e8ed54621d44`、3 pages、branch `main`、未公開。既存projectは変更なし。 | site `v91im9r5bd7hj84i63ht6`、slug `fujisawa-kodomo-election`、draft、3 pages、News collection 0 rows、未公開。既存siteは変更なし。 |
 
 ## 実機試験の状態

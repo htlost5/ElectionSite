@@ -8,7 +8,7 @@
    - PowerShell: `$env:PUBLIC_SITE_URL = 'https://your-public-host'; npm run build`
    - Bash: `PUBLIC_SITE_URL=https://your-public-host npm run build`
 4. `dist/xodia/` と `dist/pagehub/` が同じ3ページのHTML、CSS、JS、画像を含むことを確認。
-5. ホスト名がない場合でもbuildは可能ですが、誤ったcanonical/OG URL/sitemap.xmlを作らず省略します。robots.txtは生成します。
+5. ホスト名がない場合でもbuildは可能ですが、誤ったcanonical/OG URL/sitemap.xmlを作らず省略します。HTTPS URLを設定すると `assets/images/og-brand.png` を絶対URLのOGP imageに使います。robots.txtは生成します。
 
 ## GitHub
 
