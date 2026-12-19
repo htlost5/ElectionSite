@@ -1,0 +1,11 @@
+{
+  "name": "fujisawa-kodomo-election",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ふじさわこども選挙の静的なマルチページサイト",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "npm run check"
+  }
+}
