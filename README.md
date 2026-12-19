@@ -22,8 +22,8 @@
 - `index.html`, `about.html`, `record-2024.html` — 3つの独立したページ
 - `assets/styles.css` — 共通デザイントークンとレスポンシブスタイル
 - `assets/site.js` — キーボード対応のナビゲーション開閉
-- `assets/images/` — 元サイトから取得したロゴ・2024年開催告知画像
+- `assets/images/` — 元サイトから取得したロゴ、2024年開催告知画像、OGP用ロゴ画像
 - `scripts/` — build/check
 - `docs/` — コンテンツ、設計、プラットフォーム互換性、CMS、編集、公開、QA
 
-XodiaとPageHubへの取り込みは、アカウント連携・ユーザー認証の確認後に下書きで実施します。本番公開は明示的許可がないため行いません。PageHubは公式ガイド上、Freeで`pagehub.dev`サブドメインに1サイトを公開できます。詳しくは [`docs/PLATFORM_COMPATIBILITY.md`](docs/PLATFORM_COMPATIBILITY.md) と [`docs/DEPLOYMENT_GUIDE.md`](docs/DEPLOYMENT_GUIDE.md) を参照してください。
+XodiaはMCPで新しいHTML Vite projectを作成し、PageHubは3ページのZIPをFree draftにimportしました。PageHubにはFreeの「お知らせ」CMS collectionを接続しています。両サイトとも未公開で、有料機能・有料ドメインは使っていません。GitHub `main` が共通コードの正本です。XodiaのGitHub importはworkspaceにGitHub installationがなく利用できず、Xodia copyは自動同期されないため、GUI編集を戻す際は差分を比較します。プレビューと編集ガイドは [`docs/HUMAN_EDITOR_GUIDE.md`](docs/HUMAN_EDITOR_GUIDE.md) にあります。

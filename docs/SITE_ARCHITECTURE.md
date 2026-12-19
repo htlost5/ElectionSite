@@ -21,14 +21,14 @@
 ## データとコンテンツ
 
 - 現在掲載する情報はHTMLに直接記述し、情報の意味を読める形でGitHub管理します。
-- 更新頻度の高い「お知らせ」は現時点で元サイトに公開記事がないため、空の一覧ページや架空の記事を作っていません。
-- 2028年の開催情報が確定したときは、必要に応じて共通CMSスキーマの「お知らせ」コレクションへ移行します。2024年のイベント記録は履歴データのため、CMSで上書きしません。
-- 画像はローカルに保存し、外部CDNへの必須依存を避けます。
+- HOMEに「お知らせ」セクションを用意し、元サイトに記事がないため空状態を表示します。PageHubはCMSコレクション「お知らせ」から表示し、Xodia HTML版ではGUIで編集可能な空状態を残します。
+- 2028年の開催情報が確定した場合はPageHub CMSに追加します。2024年のイベント記録と「知る／考える／参加する」の固定コンテンツは通常ページのままです。
+- ローカルとPageHubは画像を同梱／メディア化。Xodia版はGitHub Rawから画像を読み込み、素材の正本は `assets/images/` のままです。
 
 ## SEO URL
 
-ホスト名が未確定のため、誤ったcanonicalを出力しません。`npm run build` は `PUBLIC_SITE_URL` がHTTPSで指定された場合だけ、各ページのcanonical／OG URL／OG画像と `sitemap.xml` を生成します。robots.txtは常に生成し、サイトURLが既知の場合はsitemapのURLを記載します。
+ホスト名が未確定のため、誤ったcanonicalを出力しません。`npm run build` は `PUBLIC_SITE_URL` がHTTPSで指定された場合だけ、各ページのcanonical／OG URL、共通の `assets/images/og-brand.png` を使うOG画像、`sitemap.xml` を生成します。robots.txtは常に生成し、サイトURLが既知の場合はsitemapのURLを記載します。
 
 ## 配布
 
-`npm run build` は同じ静的成果物を `dist/xodia/` と `dist/pagehub/` に出力します。サービス固有ファイルを増やさず、互換性の検証結果に応じた差分だけを各アダプターで追加します。現在はサービスアカウントへの接続がなく、ビルドはアカウント上の編集・公開を実施しません。
+`npm run build` は同じ静的成果物を `dist/xodia/` と `dist/pagehub/` に出力します。PageHubはZIP import、XodiaはFree workspaceのHTML Vite projectへMCPでファイル展開しました。XodiaのGitHub App連携は未接続のため、XodiaコピーはGitHubの自動同期対象ではありません。どちらもdraftのまま、公開していません。

@@ -12,7 +12,7 @@
 
 ## GitHub
 
-- `origin` は `https://github.com/htlost5/ElectionSite.git` に設定済み。現在のcheckoutには新しいサイトコードとアセットがあり、ローカルcommitはまだありません。
+- `origin` は `https://github.com/htlost5/ElectionSite.git` に設定済み。`main` を共通ソースの正本にし、プラットフォーム側とは自動同期しない。draftから回収する変更は差分を確認してレビュー後にcommit/push。
 - 作業前後に差分とremote branchを確認し、既存のユーザー変更を無断で置換しない。
 - このリポジトリを正本にする。platform GUIでの変更は、exportしてから差分を比較し、レビュー後にGitHubへ反映。
 - 認証情報、MCPトークン、`.env` はcommitしない。
@@ -20,18 +20,18 @@
 
 ## Xodia
 
-1. `dist/xodia/` をZIPにし、XodiaのGitHubまたはZIP importを利用。
-2. Freeは最大5ページを編集できるため、この3ページは範囲内。
-3. 初回はdraftで表示確認。PC・タブレット・390px相当スマートフォン、画像、リンク、JS、SEOを確認。
-4. 公開の可否は別途ユーザーが判断。公開操作は実行しない。
+1. 既存projectは変更せず、新しいHTML Vite projectをFree workspaceにMCPで作成。3ページを `index.html`、`about/index.html`、`record-2024/index.html` として展開。
+2. GitHub importはXodia workspaceにGitHub installationがなく失敗。GitHub連携を有料化せず、MCPでHTML/CSS/JSを配置。ロゴ・告知画像はGitHub Rawを参照。
+3. Freeのhome＋4 pages枠内。`run_check build/design/links/layout` とPC・390px・320px previewで確認済み。
+4. Studio link: <https://app.xodia.ai/projects/83553610-c364-4667-aa09-e8ed54621d44/branch/main/preview>。サインイン後にdraftを編集できます。公開はユーザーの明示許可があるまで行いません。
 
 ## PageHub
 
-1. `dist/pagehub/` をdraftとしてimport。
-2. 全3ページ、assets、リンク、JS、GUI編集、CMS collectionを確認。
-3. Freeは5ページ・2GB/月・5GB storage等。公式の公開ガイドでは無料`pagehub.dev`サブドメインで1サイトを公開できます。
-4. 公開前に空きサブドメインとFree枠を確認。独自ドメインの購入や有料プランへの変更は不要です。
-5. 公開はユーザー明示許可なしに実行しない。
+1. `dist/pagehub/` ZIPを `import_site` で新規draftへ取り込み済み。site ID `v91im9r5bd7hj84i63ht6`。
+2. 3ページ、4画像、CSS、JSを確認。Freeの1 collection枠で「お知らせ」を作成し、HOMEの空状態リストへ接続。現在0 rows。
+3. Preview: <https://woven-garden.preview.pagehub.dev/>。1440pxと390pxで表示、menu open/ESC、links、CMSの一時行表示を検証。テスト行は削除済み。
+4. Freeは5 pages、1 collection/25 rows、2GB/月、5GB storage、1 published site、無料`pagehub.dev` subdomain。独自ドメイン購入なしで公開可能ですが、本件は未公開です。
+5. Publishはユーザー明示許可なしに実行しません。
 
 ## バックアップ・復元
 
@@ -42,4 +42,4 @@
 
 ## 無料運用
 
-XodiaはFree hostingをxodia.siteで提供しますが、月間visit制限と小さなブランド表示があります。PageHub Freeは2GB/月、5 pages等を公式料金表に記載し、domainはユーザーが所有するものと説明されています。外部の有料サービス、ドメイン、プラン変更を必要とする設定を行いません。
+Xodia Freeは1 live siteを`xodia.site`で公開でき、月1,000 visits程度と小さな公式badgeが付きます。PageHub Freeは1 published site、無料`<name>.pagehub.dev`、5 pages、1 collection/25 rows、2GB/月、5GB storage、50 form messages/月、15 history versionsを提供し、公式badgeが表示されます。外部の有料サービス、独自ドメイン、プラン変更を必要としません。公開操作は明示許可があるまで行いません。

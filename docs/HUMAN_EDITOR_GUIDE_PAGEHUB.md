@@ -1,20 +1,26 @@
 # PageHub 編集ガイド
 
-**状態:** アカウント未接続。以下は2026-12-20に確認したPageHubの公開情報に基づく手順案で、実アカウント画面の操作検証ではありません。
+**状態:** MCP OAuth接続済み。site `v91im9r5bd7hj84i63ht6` はFree draftとして作成済み（3 pages、未公開）。DashboardのEditor UIを使った実操作は、managed browserにログインsessionがないため未検証です。CMSとpreviewはMCP・browserで検証しました。
+
+Preview: <https://woven-garden.preview.pagehub.dev/>
+
+![PageHub desktop site preview](images/pagehub-home-desktop.png)
+
+![PageHub mobile site preview](images/pagehub-home-mobile.png)
 
 ## 取り込み・編集
 
-1. `npm run build` で `dist/pagehub/` を生成。Draftの作成・import方法はPageHubのGUIまたは公式MCPを使う。
-2. 最初はdraftにimportし、ページが3つとして認識されること、CSS・相対画像・JavaScriptの読み込みを確認。
-3. Visual editorでテキストや画像を変更し、スマートフォン表示もプレビュー。保存したdraftは公開しない。
-4. ページを追加するときは5ページのFree上限を確認し、ナビゲーション／title／descriptionも更新。
-5. CMS記事が必要になった場合、「お知らせ」collectionを作り `docs/CMS_SCHEMA.md` を使う。記事追加・CSV export後にページプレビューで確認。
+1. PageHub Freeの`import_site`で `dist/pagehub/` ZIPを下書きに取り込み済み。3ページ、4画像、17 sectionsを確認。
+2. Site titleは「ふじさわこども選挙」、Free URL slugは`fujisawa-kodomo-election`。draft previewは上記preview link。公開していません。
+3. Login後にDashboardから対象siteを開き、Visual editorで文章／画像を変更してpreview。保存はdraftのまま確認し、Publishは明示許可がある時だけ実行。
+4. `お知らせ` collectionは1/1 Free collectionを使い、25 rowsまで。title、slug、summary、body、publishedAt、category、thumbnail、thumbnailAlt、SEO説明を入力するとHOME一覧に表示されます。
+5. CMS行のtest追加・表示・削除は完了し、現在0 rowsです。実記事を追加する際は原稿・公開日・画像権利を確認。
 
 ## Free枠と公開
 
-公式料金表ではFreeに5 pages、2GB/月 bandwidth、5GB storage、月50 form submissions、visual editor、CMS、MCP、サイトZIP/HTML exportが記載されています。公式の「How to publish your website for free」では、Freeで1サイトを無料の`pagehub.dev`サブドメインまたは所有ドメインで公開できると明記されています。追加料金なしで継続公開できる標準プランです。
+公式Free枠は1 published site、5 pages、1 CMS collection・25 rows、2GB/月 bandwidth、5GB storage、月50 form submissions、15 history versions、Made with PageHub badge。無制限のdraft sitesと無料の`<name>.pagehub.dev` addressがあります。独自ドメインの購入は不要です。公式help referenceでは、公開案内とdashboardへのsign-in手順を明記しています。
 
-公開手順は、サイトメニュー下部の**Settings → Domains**を開き、**Subdomain**欄で空いている名前を選びます。**Publish**を押すと公開されます。編集内容はdraftに保存されるため、更新公開前のプレビューが可能です。公開はユーザーから明示許可があるまで行わず、名前を確保したりPublishを押したりしません。ブランド表示があってもユーザー方針上許容します。
+公開手順は、サイトメニュー下部の**Settings → Domains**を開き、**Subdomain**欄でFree addressを設定して**Publish**を押します。これはliveにする操作なので、本件ではユーザーの明示許可がないため行っていません。`Made with PageHub` badgeはユーザー方針上許容します。
 
 ## バックアップ・復元
 

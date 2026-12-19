@@ -4,7 +4,7 @@ for (const toggle of toggles) {
   const navigation = document.getElementById(toggle.getAttribute("aria-controls"));
   if (!navigation) continue;
 
-  const mobileMenu = window.matchMedia("(max-width: 700px)");
+  const mobileMenu = window.matchMedia("(max-width: 43.75rem)");
   const syncMenu = () => {
     if (!mobileMenu.matches) {
       toggle.hidden = true;

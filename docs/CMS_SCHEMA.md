@@ -2,11 +2,13 @@
 
 ## 現状
 
-元サイトのMEDIUM、SHORT、LONGカテゴリはいずれも公開記事が0件です。記事内容を創作してCMSに移すことはしません。固定性の高い活動理念と2024年の開催記録は、一覧更新の必要がないため通常のページとして維持します。
+元サイトのMEDIUM、SHORT、LONGカテゴリはいずれも公開記事が0件です。記事内容を創作してCMSに移すことはしません。PageHubにはFree枠の唯一のcollectionとして「お知らせ」を作成し、HOMEの更新一覧に接続しました。初期行数は0です。インポート時に自動生成された「Activities」collectionは、固定の学びの3項目をrecordページの静的HTMLへ移してから削除しました。訪問者に見える内容は維持しています。
 
-## 今後の「お知らせ」モデル
+Xodiaプロジェクトは `htmlSite: true` のHTML Vite構成です。FreeのHTMLサイト用CMSコレクションはアイテム編集に使えますが、CMS list kitを備えません。記事0件のため、表示されない孤立collectionを作らず、HOMEの空状態をビジュアルエディターで編集する構成にしています。動的CMS表示が必要になった場合はReact Router / CMS kitのアダプターが必要です（未実装）。
 
-2028年の開催日・募集・会場等が正式決定し、継続的に更新する必要が出た際に、XodiaとPageHubで共通の「お知らせ」コレクションを使います。
+## 共通「お知らせ」データモデル
+
+PageHubのFree CMSと、将来別のCMSへ移行する場合に共通で使うフィールドです。記事内容がないため、初期行はありません。
 
 | Field | Type | Required | Notes |
 |---|---|---:|---|
@@ -14,7 +16,7 @@
 | `title` | string | yes | 表示タイトル |
 | `slug` | string | yes | 小文字英数字とハイフン推奨。重複不可 |
 | `summary` | text | yes | 一覧の要約 |
-| `body` | rich text / HTML | yes | 本文。サービス側の許容形式へ変換 |
+| `body` | rich text / HTML | no | 短いお知らせは概要のみで掲載可。長文がある場合に本文を表示 |
 | `thumbnail` | image URL/path | no | 代替テキストは別フィールドで管理 |
 | `thumbnail_alt` | string | if thumbnail | 画像の意味を簡潔に説明 |
 | `published_at` | ISO 8601 date-time | yes | 公開日時。タイムゾーンを保持 |
@@ -26,8 +28,8 @@
 
 ## サービスへのマッピング
 
-- Xodia: 1つのXodia CMS collection「お知らせ」。Freeは2 collection / 100 items/siteまで。collection item pageを使う場合はスラッグとSEO設定を対応させます。
-- PageHub: collection「お知らせ」。MCPまたはGUIから作成し、必要ならCSVで初期データを移入。Freeは5ページ、2GB/月、5GB storage等の枠を確認して運用します。
-- 共通原本: GitHubにデータを保管する場合は同じフィールド名を維持し、サービス固有の書き出しを別ファイルにする。CMSだけに唯一のデータを置かず、サービスのエクスポートCSVを定期バックアップします。
+- Xodia: HTML ViteではCMS list kitが使えないため、現在はcollectionを作成していません。GUIでページ上の「お知らせ」セクションを編集します。Free CMSを表示するReact移行は要件が生じた場合の別アダプターです。
+- PageHub: Freeの上限は1 collection / 25 rows。collection「お知らせ」を作成し、HOMEに日付・タイトル・概要・任意のrich text本文／サムネイルを表示します。`published_at`→`publishedAt`、`updated_at`→`updatedAt`、`thumbnail_alt`→`thumbnailAlt`、`seo_description`→`seoDescription`。`id`はCMS側で生成、draft/publishedはbuilt-in row status。
+- 共通原本: GitHubのHTML／CMSスキーマを正本とし、PageHub記事の行データはCSV exportでバックアップ。PageHub CMSに実データが入った時は、サービス側の行を無条件にGitHubで上書きしません。
 
 公開済み記事をCMS化する際は、必ず元情報・日付・掲載許可を確認します。現時点で初期データはありません。

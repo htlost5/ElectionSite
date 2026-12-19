@@ -4,20 +4,24 @@
 
 ## 実施した確認
 
-| 項目 | 状態 | 備考 |
+| 項目 | 結果 | 備考 |
 |---|---|---|
-| 元サイト内容 | 調査済み | HOME、about、2024年開催ページ、sitemap記載の3カテゴリを読取。カテゴリ記事は全て空。 |
-| Source assets | 一部取得 | ロゴ、2024年投票日／ワークショップ告知画像をローカル保存。児童の写真は再配信していない。 |
-| Xodia / PageHub公式仕様 | 公開ドキュメント調査済み | 無料上限とMCP／編集・ホスト仕様を`PLATFORM_COMPATIBILITY.md`に記録。 |
-| ローカルコードチェック | 未実施 | 初回実装後、`npm run check` と `npm run build` を実行して結果を更新する。 |
-| ブラウザでの新サイト確認 | 未実施 | ローカル実装後にPC／モバイルで確認。 |
-| Xodia import／GUI | 未実施 | MCP未接続。 |
-| PageHub import／GUI／CMS | 未実施 | MCP未接続。 |
-| 公開／ブランド表示 | 未実施 | 公開しない方針。 |
+| 元サイト内容 | 完了 | HOME、about、2024年開催ページ、sitemap上の3カテゴリを確認。ブログ記事は0件。 |
+| ローカル静的チェック | pass | `npm run check`: 3ページ、言語、H1、description、ID、リンク、画像altを確認。 |
+| ローカルbuild | pass | `npm run build`: Xodia/PageHub outputを生成。PUBLIC_SITE_URLなしでは誤ったcanonical/sitemapを省略。HTTPS URLありではcanonical、OG URL、robots、sitemapを生成する分岐も確認。 |
+| ローカルブラウザ | pass | 1440/768/390/320pxでページ幅検査。320pxでも横overflowなし。モバイルmenuのEnter/ESC、画像のlazy load、関連リンクを確認。console errorなし。 |
+| Xodia draft | pass | build、design、links (3 pages / 43 links)、各pageのlayout checks通過。全3ページのdesktop/mobile screenshotsを取得。preview console errorなし。GUI Canvasの直接操作は未検証。 |
+| PageHub draft | pass | ZIP importで3 pages/4 images。SEO auditsとAccessibility auditsは各3ページ100/100。CMS News行を一時作成しHOME表示を確認、行を削除して0件に戻した。Browser preview 1440/390、menu open/ESC、横overflowなし、console errorなし。 |
+| 編集GUI | 部分確認 | MCPでdraft内容とCMSを編集し、previewを確認。実ユーザーCanvasへのサインインができず、GUI上でのtext/image/section操作は未実施。guide内の画像は実previewでありEditor画面ではない。 |
+| 公開／広告 | 未実施 | Xodia/PageHubとも未公開。有料プラン・有料ドメインなし。PageHub previewには公式Made with PageHub badgeが表示され、ユーザー方針上許容。live表示は未確認。 |
+| GitHub | 完了後に更新 | source of truthは `origin/main`。最終commit/push後に状態を記載する。 |
 
 ## 既知の注意点
 
-- canonical、OG URL、サイトマップはdestination URLがわかるまで生成しません。
-- PageHub公式公開ガイドは無料`pagehub.dev`サブドメインで1サイト公開できると明記。アカウント内の空きサブドメインは未確認。
+- ローカルbuildのcanonical、OG URL、sitemap.xmlは公開hostを確定するまで省略しています。PageHub/Xodiaのplatform-specific metadataは各サービスで設定済みです。
+- Xodia workspaceではGitHub App未接続のため、projectはGitHubから自動同期されていません。画像は公開GitHub Rawを参照します。GUIで編集した変更はGitHubとの差分を比較して回収してください。
+- Xodia HTML ViteではCMS list kitがないため、HOMEの空お知らせsectionはHTML/Canvas編集です。PageHubのNews collectionはFreeの1/1 collection枠で構成済みです。
+- 2028年の正式日程と応募要項は元サイトにありません。推測で補っていません。
 - 元ページ内でこども委員の対象年齢表記に差があります。両方を注記し、募集終了として記録しました。
-- 未成年の選挙運動注意は、2024年当時の案内としてのみ掲示。現行の法律助言として説明していません。
+- 選挙運動の注意点は2024年当時の主催者案内として掲載。現行の法律助言として説明していません。
+- Production publication、live badge/ads、actual GUI canvas edits are unverified and remain unperformed without sign-in/explicit publish permission.

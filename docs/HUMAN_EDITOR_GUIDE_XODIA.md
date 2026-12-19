@@ -1,14 +1,19 @@
 # Xodia 編集ガイド
 
-**状態:** アカウント未接続。以下は2026-12-20に確認したXodia公式ドキュメントに沿った手順案で、実アカウント画面のスクリーンショットや操作検証ではありません。
+**状態:** MCP OAuth接続済み。Xodia FreeのHTML Vite projectを新規作成し、既存projectは変更していません。プロジェクトは未公開です。managed browserのCanvasはサインイン画面に遷移したため、GUI編集操作は未検証です。`run_check`、preview screenshot、layout/link/build checksは実施済み。
 
-## 取り込みの想定
+Xodia Studio (sign-in required): <https://app.xodia.ai/projects/83553610-c364-4667-aa09-e8ed54621d44/branch/main/preview>
 
-1. `npm run build` で `dist/xodia/` を生成。
-2. Xodiaの「New project」からZIPをアップロードし、`dist/xodia/` 内のHTMLファイルと `assets/` がZIPのルート階層に来るように圧縮して選択。ZIPは50MB以内。
-3. HTMLサイトをGUIで編集する場合は「Make it fully editable」を選択。HTMLはReact/Tailwindへの変換対象となるため、import後に表示とリンクを確認。
-4. Freeはホーム＋4ページを編集可能。今回の3ページは枠内。Freeは2 projectsを上限とする。
-5. importをdraftのまま保持。公開・domain設定をしない。
+![Xodia desktop site preview](images/xodia-home-desktop.jpg)
+
+![Xodia mobile site preview](images/xodia-home-mobile.jpg)
+
+## 作成済みプロジェクト
+
+- Project: `83553610-c364-4667-aa09-e8ed54621d44`。`htmlSite: true`、3ページ（`/`, `/about`, `/record-2024`）。Freeのホーム＋4 static pages上限内。
+- GitHub importを試しましたが、Xodia workspaceにGitHub installationがなく失敗。GitHub App連携を要求せず、Free HTML Vite projectへMCPからコードを展開しました。
+- HTML/CSS/JavaScriptはGUIで選択・編集できる構成。元画像はGitHub Raw URLから読み込み、正本は `assets/images/` のままです。画像を差し替える時はXodia Assetsにアップロードした画像を選び直し、altも更新してください。
+- このprojectはGitHubと自動同期されていません。FreeのXodiaはpushに対応しないため、GUI変更後はローカル／GitHubとの差分を比較し、必要な変更を回収します。
 
 ## 文章・画像・ページの編集
 
@@ -20,8 +25,8 @@
 
 ## CMS・保存・復元
 
-- 公式Free枠は2 collections、100 items/site。ニュース記事が必要になった場合のみ「お知らせ」collectionを追加し、`docs/CMS_SCHEMA.md`のフィールドを使う。
-- Xodia CMSはContent tabで編集。CMS itemを作成・更新後に対象ページをpreview。
+- Freeは2 collections / 100 items/projectまでですが、今回のHTML Vite templateにはCMS list kitがありません。表示されないCMS collectionは作成せず、HOMEの空のお知らせsectionはCanvasで直接編集する構成にしています。
+- お知らせをCMSのContent tabで管理・表示するにはReact Router / CMS kitのsite adapterが必要です。現行のHTML Vite版には実装していません。
 - Changes are saved as drafts. Activity / restore pointsで変更を確認し、復元前にはdraftの状態を記録。
 - FreeはGitHubからのimport/更新受け取りに対応する一方、Xodiaから自身のGitHubへpushする機能は有料プラン要件。ローカル／GitHubを正本として変更を回収する運用は可能だが、無料枠では自動pushと誤解しない。
 

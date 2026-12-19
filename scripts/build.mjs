@@ -1,6 +1,6 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { dirname, join, relative, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const pages = ["index.html", "about.html", "record-2024.html"];
@@ -32,7 +32,7 @@ function pagePath(file) {
 function addPublicSeo(html, file) {
   if (!publicBase) return html;
   const canonical = new URL(pagePath(file), publicBase).href;
-  const shareImage = new URL("assets/images/brand-mark.jpg", publicBase).href;
+  const shareImage = new URL("assets/images/og-brand.png", publicBase).href;
   const tags = [
     `  <link rel="canonical" href="${attr(canonical)}">`,
     `  <meta property="og:url" content="${attr(canonical)}">`,
