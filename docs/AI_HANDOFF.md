@@ -30,7 +30,7 @@
 - 3つのHTMLページは独立して開ける。JSはモバイルナビのみ。画像は本文alt付き、装飾ロゴは空alt。
 - Responsive checks: desktop、tablet、390px、320px。menuはEnter/Spaceで開き、Escapeで閉じる。
 - SEOは各ページ固有のtitle/description/OG情報と構造化データ。canonical/sitemapのhostは `PUBLIC_SITE_URL` を設定した時だけ。
-- 画像 `assets/images/og-brand.png` は元サイトの800×800ロゴ。XodiaとPageHubのOG imageもGitHub Rawの同じassetを参照。
+- 画像 `assets/images/og-brand.png` は元サイトの800×800ロゴ。XodiaのページOG imageはGitHub Rawの同じassetを参照。PageHubのページ個別共有画像（`seo.ogImage`）はPro限定のため、Freeでは設定せず3ページともクリア済み。
 
 ## Xodia
 

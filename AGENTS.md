@@ -45,7 +45,7 @@
 - HOMEのNewsは初期0件。PageHubはLiquid listとFree 1 collection「お知らせ」で表示する。Xodiaの現行HTML Vite projectにはCMS list kitがないため、孤立したXodia collectionを作らず、ページの空状態をVisual editorで編集する。
 - XodiaはGitHub自動同期されない。画像は公開GitHub Rawを参照するので、リポジトリ名・公開状態・パスを変える前にplatform copyを確認。PageHubは画像を自分のmediaへコピー済み。
 - `npm run build` は `dist/xodia/` と `dist/pagehub/` を生成。`PUBLIC_SITE_URL` がHTTPSで確定するまでcanonical、OG URL／画像、sitemapを誤ったhostで生成しない。
-- PageHubのHTML/Liquidを編集する前にsite IDを確認し、`get_style_reference({ topic: "liquid" })` と対象ファイルを読む。既存の `data-edit-*` を削除しない。Free枠は1 collection／25 rows、5 pages。
+- PageHubのHTML/Liquidを編集する前にsite IDを確認し、`get_style_reference({ topic: "liquid" })` と対象ファイルを読む。既存の `data-edit-*` を削除しない。Free枠は1 collection／25 rows、5 pages。**ページ個別の共有画像（`seo.ogImage`、Share picture per page）はPro限定。PageHub Freeでは設定・再追加しない。**
 
 ## 変更・検証・公開
 

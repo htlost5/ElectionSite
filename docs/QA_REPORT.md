@@ -11,7 +11,7 @@
 | ローカルbuild | pass | `npm run build`: Xodia/PageHub outputを生成。PUBLIC_SITE_URLなしでは誤ったcanonical/sitemapを省略。HTTPS URLありではcanonical、OG URL、robots、sitemapを生成する分岐も確認。 |
 | ローカルブラウザ | pass | 1440/768/390/320pxでページ幅検査。320pxでも横overflowなし。モバイルmenuのEnter/ESC、画像のlazy load、関連リンクを確認。console errorなし。 |
 | Xodia draft | pass | build、design、links (3 pages / 43 links)、各pageのlayout checks通過。全3ページのdesktop/mobile screenshotsを取得。preview console errorなし。GUI Canvasの直接操作は未検証。 |
-| PageHub draft | pass | ZIP importで3 pages/4 images。SEO auditsとAccessibility auditsは各3ページ100/100。CMS News行を一時作成・表示確認後に削除し0件に戻した。OGP画像設定後もSEO audit pass。Browser preview 1440/390/320、menu open/ESC、横overflowなし、console errorなし。`screenshot_site` 10回/日のFree quotaを使用し、最後の表示確認はBrowser previewで実施。 |
+| PageHub draft | pass | ZIP importで3 pages/4 images。SEO auditsとAccessibility auditsは各3ページ100/100。CMS News行を一時作成・表示確認後に削除し0件に戻した。Freeではページ個別共有画像がPro限定の警告を受けたため、3ページの`seo.ogImage`をクリアし、preview HTMLの`og:image`／`twitter:image`が空であることを確認。クリア後もSEO audit pass。Browser preview 1440/390/320、menu open/ESC、横overflowなし、console errorなし。`screenshot_site` 10回/日のFree quotaを使用し、最後の表示確認はBrowser previewで実施。 |
 | 編集GUI | 部分確認 | MCPでdraft内容とCMSを編集し、previewを確認。実ユーザーCanvasへのサインインができず、GUI上でのtext/image/section操作は未実施。guide内の画像は実previewでありEditor画面ではない。 |
 | 公開／広告 | 未実施 | Xodia/PageHubとも未公開。有料プラン・有料ドメインなし。PageHub previewには公式Made with PageHub badgeが表示され、ユーザー方針上許容。live表示は未確認。 |
 | GitHub | pushed | コード、画像、docsを`origin/main`へpush済み。最終QA更新もhandoff前にpush。 |

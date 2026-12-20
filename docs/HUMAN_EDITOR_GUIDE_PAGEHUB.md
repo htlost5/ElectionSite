@@ -15,6 +15,7 @@ Preview: <https://woven-garden.preview.pagehub.dev/>
 3. Login後にDashboardから対象siteを開き、Visual editorで文章／画像を変更してpreview。保存はdraftのまま確認し、Publishは明示許可がある時だけ実行。
 4. `お知らせ` collectionは1/1 Free collectionを使い、25 rowsまで。title、slug、summary、body、publishedAt、category、thumbnail、thumbnailAlt、SEO説明を入力するとHOME一覧に表示されます。
 5. CMS行のtest追加・表示・削除は完了し、現在0 rowsです。実記事を追加する際は原稿・公開日・画像権利を確認。
+6. **ページごとのShare picture（SEOの`ogImage`）はPro限定**です。Freeでは設定せず、警告が表示された場合は解除してください。現在3ページとも解除済みです。SEO title/descriptionと本文画像は引き続き無料で利用できます。
 
 ## Free枠と公開
 
