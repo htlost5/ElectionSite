@@ -2,6 +2,13 @@
 
 確認日: 2026-12-20。以下は公式公開ドキュメントの記載であり、実際のアカウント上でのインポート／編集／公開結果と区別しています。
 
+## 2026-12-30 ローカル再構築との同期状態
+
+- ユーザー指示により、今回のローカルデザイン再構築ではSTUDIO Editor、移行機能、公開操作を使用していません。
+- `index.html` / `about.html` / `record-2024.html` と共通CSS・JavaScriptを改修しました。公開中のSTUDIOデザインとは未同期です。
+- 直前のhandoffでは「お知らせ」CMSの表示確認用テスト項目が公開中と記録されています。今回その状態を確認・変更していません。ローカルHTMLのお知らせは記事0件です。
+- 本書の以下の運用記録は、直前のSTUDIO実装状況を示すものです。今回のローカル実装がSTUDIOで再現・確認済みという意味ではありません。
+
 ## 現在の構成
 
 共通原本は3ページの静的HTML、CSS、最小限のJS、ローカル画像です。PageHubはZIP importし、XodiaはGitHub importにGitHub App未接続エラーが出たためFreeのHTML Vite projectをMCPで作成してコードを展開しました。Xodiaのロゴ・告知画像はGitHub Rawを参照し、PageHubは画像を4点コピーしています。`npm run build` は共通の `dist/xodia/` と `dist/pagehub/` を生成します。

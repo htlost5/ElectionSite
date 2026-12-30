@@ -10,6 +10,10 @@
 4. `dist/xodia/` と `dist/pagehub/` が同じ3ページのHTML、CSS、JS、画像を含むことを確認。
 5. ホスト名がない場合でもbuildは可能ですが、誤ったcanonical/OG URL/sitemap.xmlを作らず省略します。HTTPS URLを設定すると `assets/images/og-brand.png` を絶対URLのOGP imageに使います。robots.txtは生成します。
 
+## 今回のローカル再構築
+
+2026-12-30、ユーザー指示によりローカルHTML/CSS/JavaScriptだけを再設計しました。STUDIO Editorの確認・編集、STUDIOへの移行、公開更新は実施していません。ローカルソースと公開サイトは未同期であり、このガイドの公開サイト確認・更新手順は今回実行していません。
+
 ## GitHub
 
 - `origin` は `https://github.com/htlost5/ElectionSite.git` に設定済み。`main` を共通ソースの正本にし、プラットフォーム側とは自動同期しない。draftから回収する変更は差分を確認してレビュー後にcommit/push。

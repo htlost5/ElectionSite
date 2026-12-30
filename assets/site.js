@@ -4,30 +4,27 @@ for (const toggle of toggles) {
   const navigation = document.getElementById(toggle.getAttribute("aria-controls"));
   if (!navigation) continue;
 
-  const mobileMenu = window.matchMedia("(max-width: 43.75rem)");
-  const syncMenu = () => {
-    if (!mobileMenu.matches) {
-      toggle.hidden = true;
-      toggle.setAttribute("aria-expanded", "false");
-      navigation.hidden = false;
-      return;
-    }
-    toggle.hidden = false;
-    if (toggle.getAttribute("aria-expanded") !== "true") navigation.hidden = true;
-  };
-
-  const closeMenu = () => {
+  const mobileMenu = window.matchMedia("(max-width: 760px)");
+  const closeMenu = (returnFocus = false) => {
     toggle.setAttribute("aria-expanded", "false");
     navigation.hidden = true;
+    if (returnFocus) toggle.focus();
+  };
+
+  const syncMenu = () => {
+    const isMobile = mobileMenu.matches;
+    toggle.hidden = !isMobile;
+    toggle.setAttribute("aria-expanded", "false");
+    navigation.hidden = isMobile;
   };
 
   syncMenu();
   mobileMenu.addEventListener("change", syncMenu);
 
   toggle.addEventListener("click", () => {
-    const isOpen = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!isOpen));
-    navigation.hidden = isOpen;
+    const isOpening = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(isOpening));
+    navigation.hidden = !isOpening;
   });
 
   navigation.addEventListener("click", (event) => {
@@ -36,8 +33,7 @@ for (const toggle of toggles) {
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-      closeMenu();
-      toggle.focus();
+      closeMenu(true);
     }
   });
 }

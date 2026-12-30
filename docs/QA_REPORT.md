@@ -1,27 +1,31 @@
 # QAレポート
 
-確認日: 2026-12-20
+確認日: 2026-12-30。今回の結果はローカルHTML/CSS/JavaScriptの再構築に対するものです。
 
 ## 実施した確認
 
 | 項目 | 結果 | 備考 |
 |---|---|---|
-| 元サイト内容 | 完了 | HOME、about、2024年開催ページ、sitemap上の3カテゴリを確認。ブログ記事は0件。 |
-| ローカル静的チェック | pass | `npm run check`: 3ページ、言語、H1、description、ID、リンク、画像altを確認。 |
-| ローカルbuild | pass | `npm run build`: Xodia/PageHub outputを生成。PUBLIC_SITE_URLなしでは誤ったcanonical/sitemapを省略。HTTPS URLありではcanonical、OG URL、robots、sitemapを生成する分岐も確認。 |
-| ローカルブラウザ | pass | 1440/768/390/320pxでページ幅検査。320pxでも横overflowなし。モバイルmenuのEnter/ESC、画像のlazy load、関連リンクを確認。console errorなし。 |
-| Xodia draft | pass | build、design、links (3 pages / 43 links)、各pageのlayout checks通過。全3ページのdesktop/mobile screenshotsを取得。preview console errorなし。GUI Canvasの直接操作は未検証。 |
-| PageHub draft | pass | ZIP importで3 pages/4 images。SEO auditsとAccessibility auditsは各3ページ100/100。CMS News行を一時作成・表示確認後に削除し0件に戻した。Freeではページ個別共有画像がPro限定の警告を受けたため、3ページの`seo.ogImage`をクリアし、preview HTMLの`og:image`／`twitter:image`が空であることを確認。クリア後もSEO audit pass。Browser preview 1440/390/320、menu open/ESC、横overflowなし、console errorなし。`screenshot_site` 10回/日のFree quotaを使用し、最後の表示確認はBrowser previewで実施。 |
-| 編集GUI | 部分確認 | MCPでdraft内容とCMSを編集し、previewを確認。実ユーザーCanvasへのサインインができず、GUI上でのtext/image/section操作は未実施。guide内の画像は実previewでありEditor画面ではない。 |
-| 公開／広告 | 未実施 | Xodia/PageHubとも未公開。有料プラン・有料ドメインなし。PageHub previewには公式Made with PageHub badgeが表示され、ユーザー方針上許容。live表示は未確認。 |
-| GitHub | pushed | コード、画像、docsを`origin/main`へpush済み。最終QA更新もhandoff前にpush。 |
+| `npm run check` | pass | 3ページのH1、言語、description、ID、ローカル参照、画像altを確認。 |
+| `npm run build` | pass | 3ページとassetsを `dist/` に生成。STUDIO用スナップショット生成のみで、公開・同期はしていません。 |
+| 原文・重要情報の照合 | pass | 元サイトで確認したキャッチコピー、目的文、運営者メッセージ、ミッション、2024年の日時・風船配布、投票結果、メッセージ、注意事項、連絡先等を22件の文字列・事実assertionで確認。 |
+| ブラウザ幅・横スクロール | pass | HOME / 活動について / 2024年の記録 × 1440 / 1280 / 768 / 430 / 390 / 375 / 320px。全21通りでdocument/bodyの幅はviewportと一致、横overflowなし、H1各1件、画像alt漏れ0件。 |
+| 実画面 | pass | 1440pxの全ページ、768pxのHOME、320pxの投票結果表を実ブラウザで確認。告知ポスターとロゴを表示。 |
+| モバイルナビ | pass | 390pxで開閉、`aria-expanded`、トグル再押下、Escapeで閉じてトグルへfocus復帰、記録ページへの遷移を確認。 |
+| キーボード・現在地 | pass | 最初のTabでスキップリンク、3pxの可視アウトラインを確認。現在ページの黄色背景と赤いfocusアウトラインは別の表示。 |
+| 操作領域・コントラスト | pass | 390pxの全ページで可視リンク・ボタン・summaryに24×24 CSS px未満なし。実測contrast ratio: 本文16.05:1、現在地14.55:1、リンク9.13:1、黄色年表示／青背景5.56:1。 |
+| 画像・コンソール・外部通信 | pass | 画像はローカルで読込。Heroポスターは `loading="eager"` / `fetchpriority="high"`、下方画像はlazy。ブラウザ確認時に重大なconsole/page errorなし。resource originはローカルpreviewのみ。 |
 
-## 既知の注意点
+## パフォーマンス測定
 
-- ローカルbuildのcanonical、OG URL、sitemap.xmlは公開hostを確定するまで省略しています。PageHub/Xodiaのplatform-specific metadataは各サービスで設定済みです。
-- Xodia workspaceではGitHub App未接続のため、projectはGitHubから自動同期されていません。画像は公開GitHub Rawを参照します。GUIで編集した変更はGitHubとの差分を比較して回収してください。
-- Xodia HTML ViteではCMS list kitがないため、HOMEの空お知らせsectionはHTML/Canvas編集です。PageHubのNews collectionはFreeの1/1 collection枠で構成済みです。
-- 2028年の正式日程と応募要項は元サイトにありません。推測で補っていません。
-- 元ページ内でこども委員の対象年齢表記に差があります。両方を注記し、募集終了として記録しました。
-- 選挙運動の注意点は2024年当時の主催者案内として掲載。現行の法律助言として説明していません。
-- 実Editor UIでのCanvas編集と本番公開は未実施です。managed browserのEditor画面がサインインを要求したため、文章・画像・sectionのGUI操作検証は未確認。公開・live badge/広告の確認はユーザーの明示許可があるまで行いません。
+- 外部フォント・解析・画像サービスを追加せず、JavaScriptはナビゲーションのみです。画像寸法を指定し、初期表示ポスターを遅延読み込みしません。
+- Core Web Vitals（LCP / INP / CLS）の本番・実ユーザー測定、Lighthouse、実ネットワーク条件での速度計測は未実施です。ローカルpreview値を本番指標として扱っていません。
+
+## 未確認・制約
+
+- ユーザー指示により、今回STUDIO Editor・公開サイト・移行機能は使用していません。ローカル再構築はSTUDIO公開サイトへ反映されておらず、本番の現在状態も確認していません。前回のSTUDIO画面・公開QA記録は今回のローカル版の証明ではありません。
+- 直前の引き継ぎ文書には、STUDIOのお知らせCMSに表示確認用テスト項目が公開中と記録されています。今回その状態を確認・変更していないため、公開中かどうかは未確認です。ローカルHTMLは記事0件の空状態です。
+- リポジトリの既存3ページ契約を維持したため、お問い合わせは `about.html#contact` と `mailto:` です。独立した問い合わせページは追加していません。送信先のないフォームもありません。
+- 元サイトの児童写真は同意・権利・特定可能性を確認できないため再配信していません。動画は字幕・文字起こしがないため外部リンクのみです。
+- 次回開催は「2028年予定」のみ。正式日程・会場・募集条件等は未公表です。
+- 2024年の対象年齢表記差は両方を注記。選挙運動の注意点は当時の案内として扱い、現行法律助言とはしていません。
